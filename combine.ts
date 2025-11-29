@@ -1,6 +1,6 @@
 import { getRandomCatFace } from "./index";
 
-const HEART = ["💜"];
+const HEART = "💜";
 
 function combineCatFaces(): string {
   const cat1 = getRandomCatFace();
@@ -8,4 +8,15 @@ function combineCatFaces(): string {
   return `${cat1}  ${HEART}  ${cat2}`;
 }
 
-console.log(combineCatFaces());
+function buncat() {
+  const face: string = getRandomCatFace();
+  const size: number = face.length;
+
+  const topLine = `╭${"─".repeat(size)}╮`;
+  const midLine = ` ${face} `;
+  const botLine = `╰${"─".repeat(size)}╯`;
+
+  return [topLine, midLine, botLine].join("\n");
+}
+
+console.log(buncat());
